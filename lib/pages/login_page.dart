@@ -28,8 +28,8 @@ class _LoginPageState extends State<LoginPage> {
       try {
         matchedUser = registeredUsers.firstWhere(
               (user) =>
-          user.email == _emailController.text &&
-              user.password == _passwordController.text,
+          user.email.trim() == _emailController.text.trim() &&
+              user.password.trim() == _passwordController.text.trim(),
         );
       } catch (e) {
         matchedUser = null;
@@ -40,7 +40,6 @@ class _LoginPageState extends State<LoginPage> {
           const SnackBar(content: Text('লগইন সফল হয়েছে!')),
         );
 
-        // ✅ Instead of pop, go to HomeScreen
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(builder: (context) => const HomeScreen()),
@@ -52,6 +51,7 @@ class _LoginPageState extends State<LoginPage> {
       }
     }
   }
+
 
 
 
