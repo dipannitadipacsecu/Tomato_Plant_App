@@ -17,7 +17,7 @@ class ProfileScreen extends StatelessWidget {
             // 👇 Replace icon with your own image
             CircleAvatar(
               radius: 50,
-              backgroundImage: AssetImage("assets/images/me.jpeg"),
+              backgroundImage: AssetImage("assets/images/girl.jpg"),
               // If you want online image:
               // backgroundImage: NetworkImage("https://example.com/myphoto.jpg"),
             ),
