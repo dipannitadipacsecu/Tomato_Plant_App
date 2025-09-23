@@ -22,20 +22,18 @@ class _LoginPageState extends State<LoginPage> {
     super.dispose();
   }
 
-  void _login() {
+  void _login() async {
     if (_formKey.currentState!.validate()) {
-      User? matchedUser;
-      try {
-        matchedUser = registeredUsers.firstWhere(
-              (user) =>
-          user.email.trim() == _emailController.text.trim() &&
-              user.password.trim() == _passwordController.text.trim(),
-        );
-      } catch (e) {
-        matchedUser = null;
-      }
+      List<User> users = await UserPreferences.getUsers();
 
-      if (matchedUser != null) {
+      User? matchedUser = users.firstWhere(
+            (user) =>
+        user.email == _emailController.text &&
+            user.password == _passwordController.text,
+        orElse: () => User(name: '', email: '', password: ''),
+      );
+
+      if (matchedUser.email.isNotEmpty) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('লগইন সফল হয়েছে!')),
         );
@@ -51,6 +49,7 @@ class _LoginPageState extends State<LoginPage> {
       }
     }
   }
+
 
 
 

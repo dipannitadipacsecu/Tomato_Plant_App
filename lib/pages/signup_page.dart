@@ -23,10 +23,11 @@ class _SignupPageState extends State<SignupPage> {
     super.dispose();
   }
 
-  void _signup() {
+  void _signup() async {
     if (_formKey.currentState!.validate()) {
-      // ✅ Check if email already exists
-      bool exists = registeredUsers.any((user) => user.email == _emailController.text);
+      List<User> users = await UserPreferences.getUsers();
+
+      bool exists = users.any((user) => user.email == _emailController.text);
 
       if (exists) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -35,14 +36,13 @@ class _SignupPageState extends State<SignupPage> {
         return;
       }
 
-      // ✅ Add new user
-      registeredUsers.add(
-        User(
-          name: _nameController.text,
-          email: _emailController.text,
-          password: _passwordController.text,
-        ),
+      // ✅ নতুন ইউজার সেভ করো
+      User newUser = User(
+        name: _nameController.text,
+        email: _emailController.text,
+        password: _passwordController.text,
       );
+      await UserPreferences.saveUser(newUser);
 
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('সাইনআপ সফল হয়েছে!')),
@@ -54,6 +54,7 @@ class _SignupPageState extends State<SignupPage> {
       );
     }
   }
+
 
   @override
   Widget build(BuildContext context) {
