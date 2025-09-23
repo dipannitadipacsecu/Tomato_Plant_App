@@ -58,7 +58,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   radius: 40,
                   backgroundColor: Colors.grey,
                   // 👇 replaced Icon with Image
-                  backgroundImage: AssetImage("assets/images/me.jpeg"),
+                  backgroundImage: AssetImage("assets/images/girl.jpg"),
                 ),
               ),
 

@@ -28,7 +28,7 @@ class AboutPage extends StatelessWidget {
             ),
             SizedBox(height: 16),
             Text(
-              'ফ্লাটার ব্যবহার করে ❤️ দিয়ে তৈরি করা হয়েছে।',
+              'ফ্লাটার ব্যবহার করে তৈরি করা হয়েছে।',
               style: TextStyle(fontSize: 16, fontStyle: FontStyle.italic),
             ),
           ],
